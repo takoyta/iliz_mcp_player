@@ -1662,11 +1662,6 @@ static LRESULT CALLBACK WndProc(HWND wnd, UINT msg, WPARAM wp, LPARAM lp)
     case WM_ERASEBKGND:
         return 1;
     case WM_TIMER:
-        if (wp == TRAY_CLICK_ID) {
-            KillTimer(wnd, TRAY_CLICK_ID);
-            RestoreWnd(wnd);
-            return 0;
-        }
         OnTimer();
         return 0;
     case WM_TRACK_END:
@@ -2028,25 +2023,16 @@ static LRESULT CALLBACK WndProc(HWND wnd, UINT msg, WPARAM wp, LPARAM lp)
             DeleteObject(g_search_br);
         PostQuitMessage(0);
         return 0;
-    case WM_TRAY: {
-        static DWORD dbl_at;
-        if (lp == WM_LBUTTONDBLCLK) {
-            KillTimer(wnd, TRAY_CLICK_ID);
-            dbl_at = GetTickCount();
-            if (g_stream)
-                TogglePause();
-            return 0;
-        }
+    case WM_TRAY:
         if (lp == WM_LBUTTONUP || lp == NIN_SELECT) {
-            if (dbl_at && GetTickCount() - dbl_at < GetDoubleClickTime())
-                return 0;
-            SetTimer(wnd, TRAY_CLICK_ID, GetDoubleClickTime(), 0);
-            return 0;
-        }
-        if (lp == WM_RBUTTONUP)
+            if (IsWindowVisible(wnd))
+                SendMessageW(wnd, WM_CLOSE, 0, 0);
+            else
+                RestoreWnd(wnd);
+        } else if (lp == WM_RBUTTONUP) {
             ShowTrayMenu();
+        }
         return 0;
-    }
     case WM_COPYDATA: {
         const COPYDATASTRUCT *cd = (const COPYDATASTRUCT *)lp;
         if (cd && cd->lpData && cd->cbData >= sizeof(wchar_t)) {

@@ -30,7 +30,7 @@ Drop files or folders onto the window. If nothing is playing, the first added tr
 - Shuffle, and keep the window above others.
 - Media keys (play/pause, next, previous, stop) work from the tray too.
 - Esc or the close button hides the window. Ctrl+click the close button to exit.
-- Click the tray icon to show the window. Double-click to pause or resume. Right-click: show, open the data folder, about, exit.
+- Left-click the tray icon to show or hide the window. Right-click for the tray menu.
 - Right-click a track: copy the title, tags, remove from the queue, or delete the file from disk.
 
 ## MCP

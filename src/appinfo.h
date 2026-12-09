@@ -2,9 +2,9 @@
 
 #define APP_VER_MAJOR 0
 #define APP_VER_MINOR 29
-#define APP_VER_PATCH 0
+#define APP_VER_PATCH 1
 
-#define APP_VERSION_A   "0.29.0"
+#define APP_VERSION_A   "0.29.1"
 #define HTTP_PORT       17321
 #define IDI_APP         1
 #define APP_NAME_A      "iliz MCP player"

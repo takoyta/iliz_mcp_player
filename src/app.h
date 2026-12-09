@@ -36,7 +36,6 @@
 #define CLR_GRIP  RGB(84, 84, 98)
 
 #define TIMER_ID      1
-#define TRAY_CLICK_ID 2
 #define HOT_CLOSE     1
 #define HOT_SEEK      2
 #define HOT_VOL       3
